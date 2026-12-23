@@ -6,14 +6,11 @@ use std::time::{Duration, Instant};
 
 use crate::tasks::Task;
 
-#[allow(dead_code)]
 pub struct ExecResult {
     pub compiled: bool,
     pub rustc_ok: bool,
-    pub ran: bool,
     pub passed: bool,
     pub failure: Option<String>,
-    pub stdout: String,
 }
 
 /// Split a candidate into files. Accepts `=== file: name ===` markers, and
@@ -274,7 +271,6 @@ fn execute_rust(task: &Task, dir: &Path, compiled: bool, entry: &str) -> ExecRes
         return ExecResult {
             compiled,
             rustc_ok: false,
-            ran: false,
             passed: false,
             failure: Some(format!(
                 "rustc failed{}:\n{}",
@@ -285,7 +281,6 @@ fn execute_rust(task: &Task, dir: &Path, compiled: bool, entry: &str) -> ExecRes
                 },
                 truncate(&rustc_result.stderr, 3000)
             )),
-            stdout: String::new(),
         };
     }
 
@@ -306,10 +301,8 @@ fn execute_rust(task: &Task, dir: &Path, compiled: bool, entry: &str) -> ExecRes
             return ExecResult {
                 compiled,
                 rustc_ok: true,
-                ran: false,
                 passed: false,
                 failure: Some(format!("cannot launch program: {e}")),
-                stdout: String::new(),
             }
         }
     };
@@ -320,21 +313,18 @@ fn execute_rust(task: &Task, dir: &Path, compiled: bool, entry: &str) -> ExecRes
         return ExecResult {
             compiled,
             rustc_ok: true,
-            ran: false,
             passed: false,
             failure: Some(format!(
                 "program timed out after {} ms\npartial stdout:\n{}",
                 task.timeout_ms,
                 truncate(&actual, 1500)
             )),
-            stdout: actual,
         };
     }
     if !run_result.status_ok {
         return ExecResult {
             compiled,
             rustc_ok: true,
-            ran: true,
             passed: false,
             failure: Some(format!(
                 "program exited with code {}\nstderr:\n{}\nstdout:\n{}",
@@ -342,31 +332,26 @@ fn execute_rust(task: &Task, dir: &Path, compiled: bool, entry: &str) -> ExecRes
                 truncate(&run_result.stderr, 1500),
                 truncate(&actual, 1500)
             )),
-            stdout: actual,
         };
     }
     if actual != expected {
         return ExecResult {
             compiled,
             rustc_ok: true,
-            ran: true,
             passed: false,
             failure: Some(format!(
                 "output mismatch\nexpected:\n{}\nactual:\n{}",
                 truncate(&expected, 2000),
                 truncate(&actual, 2000)
             )),
-            stdout: actual,
         };
     }
 
     ExecResult {
         compiled,
         rustc_ok: true,
-        ran: true,
         passed: true,
         failure: None,
-        stdout: actual,
     }
 }
 
@@ -374,10 +359,8 @@ fn fail(compiled: bool, message: String) -> ExecResult {
     ExecResult {
         compiled,
         rustc_ok: false,
-        ran: false,
         passed: false,
         failure: Some(message),
-        stdout: String::new(),
     }
 }
 

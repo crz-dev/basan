@@ -1,6 +1,6 @@
 //! Small JSON reader/writer for the language server protocol.
 //!
-//! Xuan has no dependencies, so the LSP transport carries its own JSON support.
+//! Basan has no dependencies, so the LSP transport carries its own JSON support.
 //! Only the values LSP needs are represented: objects, arrays, strings, numbers,
 //! booleans and null.
 
@@ -52,11 +52,6 @@ impl Value {
             _ => None,
         }
     }
-}
-
-#[allow(dead_code)]
-pub fn null() -> Value {
-    Value::Null
 }
 
 pub fn bool(value: bool) -> Value {
@@ -386,7 +381,7 @@ mod tests {
             ("method", str("x")),
             ("id", int(7)),
             ("ok", bool(true)),
-            ("items", arr(vec![null()])),
+            ("items", arr(vec![Value::Null])),
         ]);
         let text = to_string(&value);
         assert_eq!(text, r#"{"method":"x","id":7,"ok":true,"items":[null]}"#);

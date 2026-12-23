@@ -456,8 +456,8 @@ fn parse_args() -> Result<Options, String> {
         from_jsonl: None,
         out: PathBuf::from("bench/results"),
         // Keep OpenCode's working directory outside the repository: otherwise
-        // it loads the project's AGENTS.md into every benchmark session and
-        // inflates the input-token measurement for both languages.
+        // it can load project instructions into every benchmark session and
+        // inflate the input-token measurement for both languages.
         work: env::temp_dir().join("xuan-bench-work"),
     };
 
