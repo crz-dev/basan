@@ -8,6 +8,8 @@ No borrow-checker fighting, no proof scripts, no runtime dependencies, and no "r
 
 ---
 
+[Visit the Basan website](https://crz-dev.github.io/basan/) · [Website source and deployment](website/)
+
 ## Quick Example
 
 ```basan
