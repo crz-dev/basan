@@ -1,0 +1,22 @@
+// Verified clamping and midpoint without overflow.
+
+fn clamp(x: int, lo: int, hi: int) -> int
+  requires lo <= hi
+  ensures result >= lo && result <= hi
+  ensures (x >= lo && x <= hi) || result == lo || result == hi
+{
+  if x < lo {
+    return lo
+  }
+  if x > hi {
+    return hi
+  }
+  x
+}
+
+fn safe_midpoint(lo: int, hi: int) -> int
+  requires lo >= 0 && hi >= lo
+  ensures result >= lo && result <= hi
+{
+  lo + (hi - lo) / 2
+}

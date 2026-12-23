@@ -3,19 +3,19 @@
 version = 4
 
 [[package]]
-name = "xuan-bench"
+name = "basan-bench"
 version = "0.1.0"
 dependencies = [
- "xuan-core",
+ "basan-core",
 ]
 
 [[package]]
-name = "xuan-cli"
+name = "basan-cli"
 version = "0.1.0"
 dependencies = [
- "xuan-core",
+ "basan-core",
 ]
 
 [[package]]
-name = "xuan-core"
+name = "basan-core"
 version = "0.1.0"

@@ -1,12 +1,12 @@
 [workspace]
-members = ["crates/xuan-core", "crates/xuan-cli", "crates/xuan-bench"]
+members = ["crates/basan-core", "crates/basan-cli", "crates/basan-bench"]
 resolver = "2"
 
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-authors = ["Xuan contributors"]
+authors = ["Basan contributors"]
 
 [profile.release]
 opt-level = 3

@@ -1,0 +1,42 @@
+// Mixed two-tier verification in one module:
+// - `clamp` is mathematically PROVED by Tier-1 Z3.
+// - Loop, list, string, and map functions are automatically CHECKED by Tier-2.
+
+fn clamp(x: int, lo: int, hi: int) -> int
+  requires lo <= hi
+  ensures result >= lo && result <= hi
+{
+  if x < lo { return lo }
+  if x > hi { return hi }
+  x
+}
+
+fn sum_positive(xs: [int]) -> int
+  requires len(xs) <= 20
+  ensures result >= 0
+{
+  let total = 0;
+  for x in xs {
+    if x > 0 && x <= 1000000 {
+      total = total + x;
+    }
+  }
+  total
+}
+
+fn normalize_tag(s: string) -> string
+  ensures len(result) <= len(s)
+{
+  lower(trim(s))
+}
+
+fn count_keys(m: {string: int}) -> int
+  ensures result == len(keys(m))
+  ensures result >= 0
+{
+  let n = 0;
+  for k, v in m {
+    n = n + 1;
+  }
+  n
+}

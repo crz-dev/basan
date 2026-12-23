@@ -1,0 +1,27 @@
+// Intentional subtle bugs caught automatically by `xuan verify`:
+// 1. Off-by-one: pct == 101 yields a negative price.
+// 2. Missing zero check: den == 0 causes division by zero.
+// 3. Overflow: `(lo + hi) / 2` overflows i64 for large inputs.
+
+fn buggy_discount(price: int, pct: int) -> int
+  requires price >= 0 && price <= 1000000
+  requires pct >= 0 && pct <= 105
+  ensures result >= 0
+{
+  price - (price * pct) / 100
+}
+
+fn buggy_div(a: int, b: int) -> int
+  requires a >= 0 && a <= 1000
+  requires b >= 0 && b <= 1000
+  ensures result >= 0
+{
+  a / b
+}
+
+fn buggy_midpoint(lo: int, hi: int) -> int
+  requires lo >= 0 && hi >= lo
+  ensures result >= lo && result <= hi
+{
+  (lo + hi) / 2
+}

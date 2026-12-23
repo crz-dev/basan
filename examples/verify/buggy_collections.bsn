@@ -1,0 +1,22 @@
+// Subtle collection & loop bugs caught and shrunk by the Tier-2 fuzzer:
+// 1. Missing empty-list check -> shrinks to `xs = []` (index out of bounds).
+// 2. Claims sum of any list is non-negative -> shrinks to `xs = [-1]`.
+
+fn buggy_first(xs: [int]) -> int
+  ensures result == xs[0]
+{
+  xs[0]
+}
+
+fn buggy_sum_nonneg(xs: [int]) -> int
+  requires len(xs) <= 10
+  ensures result >= 0
+{
+  let s = 0;
+  for x in xs {
+    if x >= -1000 && x <= 1000 {
+      s = s + x;
+    }
+  }
+  s
+}

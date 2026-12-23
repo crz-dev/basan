@@ -1,0 +1,36 @@
+// Verified half-open interval operations over structs.
+
+struct Interval {
+  start: int,
+  end: int,
+}
+
+fn valid_interval(iv: Interval) -> bool {
+  iv.start <= iv.end
+}
+
+fn overlaps(a: Interval, b: Interval) -> bool
+  requires a.start <= a.end
+  requires b.start <= b.end
+  ensures result == (a.start < b.end && b.start < a.end)
+{
+  if a.end <= b.start {
+    return false
+  }
+  if b.end <= a.start {
+    return false
+  }
+  true
+}
+
+fn span_len(a: Interval, b: Interval) -> int
+  requires a.start >= 0 && a.start <= a.end && a.end <= 1000000
+  requires b.start >= 0 && b.start <= b.end && b.end <= 1000000
+  ensures result >= 0
+  ensures result >= a.end - a.start
+  ensures result >= b.end - b.start
+{
+  let lo = min(a.start, b.start);
+  let hi = max(a.end, b.end);
+  hi - lo
+}

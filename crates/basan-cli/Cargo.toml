@@ -1,0 +1,12 @@
+[package]
+name = "basan-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "basan"
+path = "src/main.rs"
+
+[dependencies]
+basan-core = { path = "../basan-core" }

@@ -1,0 +1,19 @@
+// Verified pricing & discount math (all contracts proved by Z3).
+
+fn apply_discount(price: int, pct: int) -> int
+  requires price >= 0 && price <= 1000000000
+  requires pct >= 0 && pct <= 100
+  ensures result >= 0 && result <= price
+{
+  let cut = (price * pct) / 100;
+  price - cut
+}
+
+fn prorate(amount: int, used_days: int, total_days: int) -> int
+  requires amount >= 0 && amount <= 1000000000
+  requires total_days > 0 && total_days <= 366
+  requires used_days >= 0 && used_days <= total_days
+  ensures result >= 0 && result <= amount
+{
+  (amount * used_days) / total_days
+}

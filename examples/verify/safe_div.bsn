@@ -1,0 +1,20 @@
+// Verified safe division: handles b == 0 and i64::MIN / -1 overflow.
+
+fn safe_div(a: int, b: int) -> int
+  requires b != 0
+  requires !(a == -9223372036854775807 - 1 && b == -1)
+  ensures result * b == a - (a % b)
+{
+  a / b
+}
+
+fn checked_ratio(num: int, den: int) -> int
+  requires num >= 0 && num <= 1000000
+  requires den >= 0
+  ensures result >= 0
+{
+  if den == 0 {
+    return 0
+  }
+  num / den
+}

@@ -1,0 +1,38 @@
+// Verified order state-machine transitions over enums.
+
+enum OrderState {
+  Draft,
+  Paid(int),
+  Refunded(int),
+  Cancelled,
+}
+
+fn refund_order(state: OrderState, amount: int) -> OrderState
+  requires amount >= 0
+  ensures match_refund_valid(state, amount, result)
+{
+  match state {
+    OrderState::Paid(paid) => {
+      if amount <= paid {
+        return OrderState::Refunded(amount)
+      }
+      return OrderState::Paid(paid)
+    }
+    OrderState::Draft => { return OrderState::Draft }
+    OrderState::Refunded(r) => { return OrderState::Refunded(r) }
+    OrderState::Cancelled => { return OrderState::Cancelled }
+  }
+}
+
+fn match_refund_valid(before: OrderState, amount: int, after: OrderState) -> bool {
+  match before {
+    OrderState::Paid(paid) => {
+      match after {
+        OrderState::Refunded(r) => { return r == amount && r <= paid }
+        OrderState::Paid(p) => { return p == paid && amount > paid }
+        _ => { return false }
+      }
+    }
+    _ => { return after == before }
+  }
+}
